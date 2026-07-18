@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<script src="https://unpkg.com/html5-qrcode"></script>
+
+<style>
+body{
+    margin:0;
+    padding:20px;
+    font-family:sans-serif;
+}
+
+#reader{
+    width:100%;
+    max-width:400px;
+    margin:auto;
+}
+</style>
+
+</head>
+
+<body>
+
+<h2>สแกน QR Code</h2>
+
+<div id="reader"></div>
+
+<script>
+
+const scanner = new Html5Qrcode("reader");
+
+scanner.start(
+    { facingMode:"environment"},
+    {
+        fps:10,
+        qrbox:250
+    },
+    success
+);
+
+function success(text){
+
+    scanner.stop();
+
+    window.location.href =
+    "https://script.google.com/macros/s/AKfycbxxxxxxxxxxxxxxxx/exec?code="
+    + encodeURIComponent(text);
+
+}
+
+</script>
+
+</body>
+</html>
